@@ -1,0 +1,66 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Révi’MEC</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#146c78"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:700px;padding:12px;background:#fbf7ee;color:#243033;font:16px/1.5 system-ui,sans-serif}h1,h2,h3{color:#146c78;line-height:1.2}
+.card,details{display:block;background:#fff;border-radius:16px;padding:12px;margin:10px 0;border-top:5px solid var(--c,#e8772e)}
+button{font:inherit;border-radius:12px;border:2px solid #146c78;background:#fff;color:#243033;padding:11px;cursor:pointer}
+.rep{display:block;width:100%;margin:6px 0;text-align:left}.rep.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}.rep.ko{background:#d62828;border-color:#d62828;color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto}.nav{white-space:nowrap}.nav.on{background:#146c78;color:#fff}
+.bar{height:14px;background:#e9e1d0;border-radius:9px}.bar i{display:block;height:100%;background:#e8772e;border-radius:9px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td{border:1px solid #cdd;padding:5px}tr:first-child{background:#e3f0f1;font-weight:700}svg{width:100%;height:auto}.fc{width:100%;min-height:110px;margin:6px 0}footer{text-align:center;font-size:13px;margin:25px 0}
+</style></head><body><main id="app"></main>
+<details><summary>📲 Installer l’appli</summary><p><b>Android (Chrome)</b> : menu ⋮ puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</p><p><b>iPhone (Safari)</b> : bouton Partager puis « Sur l’écran d’accueil ».</p></details>
+<footer>Révisions BTS · [nom du lycée] · [ville]</footer>
+<script>
+const DATA=[{theme:"Organiser l’équipe commerciale",couleur:"#e8772e",chap:[{id:"mec3",titre:"Chapitre 3 · Analyser et répartir les tâches",
+intro:"Une équipe commerciale doit accomplir des activités très variées. Le manager les recense et mesure le temps qu’elles demandent. Il les confie selon les compétences de chacun. Il contrôle ensuite l’équilibre de cette organisation. Si besoin, il l’ajuste ou délègue.",
+cours:[
+{t:"Répartir les tâches",f:["box",["Recenser les activités","Évaluer la charge","Attribuer selon les compétences"]],h:"<p>Le résultat est présenté dans le <b>tableau de répartition des tâches (TRT)</b>, outil de pilotage à actualiser.</p>"},
+{t:"Construire le TRT",f:["box",["1. Collecter les données","2. Regrouper en activités","3. Reporter les heures"]],h:"<p>La collecte passe par un entretien ou une fiche d’auto-pointage. Familles possibles : relation client, gestion du point de vente, animation.</p>"},
+{t:"Analyser la répartition",f:["box",["Charge de travail","Compétences utilisées","Risques opérationnels","Équité ressentie"]],h:"<div class='tw'><table><tr><td>Lecture</td><td>Calcul</td></tr><tr><td>Activités par vendeur</td><td>Heures de l’activité ÷ total du vendeur × 100</td></tr><tr><td>Vendeurs par activité</td><td>Heures du vendeur ÷ total de l’activité × 100</td></tr></table></div>"},
+{t:"Déléguer",f:["box",["Choisir la tâche","Choisir le collaborateur","Transférer et informer","Accompagner et suivre","Actualiser le TRT"]],h:"<p>Déléguer, c’est confier une mission avec les moyens nécessaires, tout en gardant le contrôle. Le manager conserve les décisions stratégiques.</p><div class='tw'><table><tr><td>Bénéficiaire</td><td>Intérêt</td></tr><tr><td>Collaborateur</td><td>Montée en compétences</td></tr><tr><td>Équipe</td><td>Performance collective renforcée</td></tr></table></div>"}],
+retenir:["Le TRT indique qui fait quoi et pendant combien de temps.","Il se construit en trois étapes.","Deux lectures : par vendeur et par activité.","Une tâche tenue par une seule personne est un risque.","Déléguer n’est pas abandonner : on suit."],
+cas:{t:"Cas : Pépinière Lormel, jardinerie (entreprise fictive)",f:["bar",[["Inès",35],["Zoé",39],["Marc",28]]],docs:[
+"La responsable du magasin encadre trois vendeurs, chacun à 35 heures par semaine. L’équipe se plaint d’une organisation injuste.",
+[["Heures / semaine","Inès","Zoé","Marc","Total"],["Relation client","18","24","10","52"],["Gestion du magasin","8","15","18","41"],["Animation","9","0","0","9"],["Total","35","39","28","102"]],
+"Inès est seule à préparer les animations. Marc a suivi une formation en animation commerciale et souhaite s’impliquer. Zoé se dit épuisée."],
+q:[["Calculez la part de la relation client dans le temps de Zoé, puis la part de Zoé dans la relation client. (3 points)","<p>24 ÷ 39 = 61,5 % du temps de Zoé. 24 ÷ 52 = 46,2 % de l’activité relation client.</p>"],
+["Établissez le diagnostic. (4 points)","<p>Surcharge : Zoé (+4 h). Sous-charge : Marc (−7 h). Compétence sous-exploitée : l’animation pour Marc. Risque : l’animation repose à 100 % sur Inès. Équité : tensions probables.</p>"],
+["Proposez une nouvelle répartition et une délégation. (3 points)","<p>Transférer 4 h de relation client de Zoé à Marc et déléguer 3 h d’animation d’Inès à Marc. Zoé et Marc atteignent 35 h, Inès 32 h : ses 3 h libérées servent à accompagner Marc. Fixer objectifs, moyens, délais, informer l’équipe et actualiser le TRT.</p>"]]},
+qcm:[
+["Que signifie TRT ?",["Tableau de répartition des tâches","Tableau des résultats trimestriels","Temps réel de travail","Taux de rotation du travail"],0,"Il présente la répartition des activités."],
+["Quel outil sert à collecter les données ?",["Le bilan","La fiche d’auto-pointage","Le ticket de caisse","Le devis"],1,"Chaque vendeur y note son temps."],
+["La deuxième étape de construction du TRT consiste à :",["Recruter","Rémunérer","Regrouper les tâches en activités","Sanctionner"],2,"La lecture devient plus claire."],
+["Un vendeur consacre 14 h sur 35 à l’animation. Quelle part ?",["14 %","25 %","35 %","40 %"],3,"14 ÷ 35 × 100 = 40 %."],
+["Un risque opérationnel apparaît quand :",["L’équipe est polyvalente","Le TRT est à jour","Une tâche clé repose sur une seule personne","Les charges sont égales"],2,"Une absence bloquerait l’activité."],
+["Une activité totalise 50 h, dont 10 h pour Léo. Sa contribution est de :",["10 %","20 %","50 %","5 %"],1,"10 ÷ 50 × 100 = 20 %."],
+["Que le manager évite-t-il de déléguer ?",["La mise en rayon","Le balisage","L’inventaire d’un rayon","Les décisions stratégiques"],3,"Elles relèvent de sa responsabilité."],
+["Après avoir transféré une tâche, le manager doit :",["Accompagner et suivre","Ne plus intervenir","Cacher le changement","Supprimer le TRT"],0,"Un reporting régulier permet d’aider."]],
+vf:[["Le TRT est établi une fois pour toutes.",false,"Faux : il s’actualise."],["Déléguer implique de garder un contrôle.",true,"Vrai : par un suivi régulier."],["La charge de travail fait partie du diagnostic.",true,"Vrai : on repère surcharges et sous-charges."],["On choisit le délégataire uniquement selon son ancienneté.",false,"Faux : charge, compétences et motivation comptent."],["La délégation peut développer les compétences.",true,"Vrai : le collaborateur progresse."]],
+fc:[["TRT","Tableau qui indique qui fait quoi et en combien d’heures."],["Auto-pointage","Relevé quotidien de son temps par le vendeur."],["Charge de travail","Volume d’activité à assurer sur une période."],["Délégation","Mission confiée avec des moyens et un suivi."],["Reporting","Compte rendu régulier de l’avancement."],["Risque opérationnel","Menace sur le fonctionnement, par exemple une tâche à titulaire unique."]]
+}]}];
+
+const app=document.getElementById('app'),KEY='revimec';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const add=(p,t,c,h)=>p.appendChild(el(t,c,h));
+const table=r=>'<div class="tw"><table>'+r.map(l=>'<tr>'+l.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const tx=(x,y,s,f='#243033')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="${f}">${s}</text>`;
+function fig(f){const[t,d]=f,C=['#146c78','#e8772e'];let s='';
+if(t=='box')d.forEach((v,i)=>{const y=i*38;s+=`<rect x="20" y="${y+3}" width="280" height="32" rx="10" fill="${C[i%2]}"/>`+tx(160,y+24,v,'#fff')});
+if(t=='bar'){const m=Math.max(...d.map(a=>a[1]));d.forEach((a,i)=>{const h=a[1]/m*90,x=15+i*105;s+=`<rect x="${x}" y="${110-h}" width="80" height="${h}" rx="6" fill="${C[i%2]}"/>`+tx(x+40,105-h,a[1]+' h')+tx(x+40,130,a[0])})}
+return `<svg viewBox="0 0 320 ${t=='bar'?140:d.length*38}" role="img" aria-label="Illustration">${s}</svg>`}
+const all=()=>DATA.flatMap(t=>t.chap);const done=id=>{const p=P[id]||{};return p.qcm&&p.vf&&p.fc};
+function mark(id,k){(P[id]=P[id]||{})[k]=1;save()}
+function home(){app.innerHTML='<h1>Management de l’équipe commerciale · BTS MCO 1ère année</h1>';const n=all().filter(c=>done(c.id)).length,N=all().length;add(app,'p','',`${n} chapitre(s) validé(s) sur ${N}`);add(app,'div','bar',`<i style="width:${n/N*100}%"></i>`);
+DATA.forEach(t=>{add(app,'h2','',t.theme);t.chap.forEach(c=>{const b=add(app,'button','card nav',`<b>${c.titre}</b><br>${done(c.id)?'✅ Validé':'À réviser'}`);b.style.cssText=`--c:${t.couleur};width:100%;white-space:normal`;b.onclick=()=>chapter(c)})})}
+function quiz(z,c,key,list){let n=0,s=0;const score=el('h3');list.forEach(q=>{const b=add(z,'div','card q',`<p><b>${q[0]}</b></p>`);const ex=el('p');q[1].forEach((o,i)=>{const x=add(b,'button','rep',o);x.onclick=()=>{if(b.dataset.fait)return;b.dataset.fait=1;const r=b.querySelectorAll('.rep');r[q[2]].classList.add('ok');if(i==q[2])s++;else x.classList.add('ko');ex.innerHTML=(i==q[2]?'✔ ':'✘ ')+q[3];if(++n==list.length){score.textContent=`Score : ${s} / ${n}`;mark(c.id,key)}}});b.appendChild(ex)});z.appendChild(score)}
+const VIEWS={
+'Cours':(z,c)=>{add(z,'p','',c.intro);c.cours.forEach(s=>add(z,'div','card',`<h3>${s.t}</h3>${fig(s.f)}${s.h}`));add(z,'div','card','<h3>À retenir</h3><ul>'+c.retenir.map(x=>`<li>${x}</li>`).join('')+'</ul>')},
+'Cas BTS':(z,c)=>{const k=c.cas;add(z,'div','card',`<h3>${k.t}</h3>${fig(k.f)}`);k.docs.forEach((d,i)=>add(z,'div','card',`<h3>Document ${i+1}</h3>${Array.isArray(d)?table(d):'<p>'+d+'</p>'}`));k.q.forEach((q,i)=>add(z,'div','card',`<p><b>${i+1}. ${q[0]}</b></p><details><summary>Voir la correction</summary>${q[1]}</details>`))},
+'QCM':(z,c)=>quiz(z,c,'qcm',c.qcm),
+'Vrai / Faux':(z,c)=>quiz(z,c,'vf',c.vf.map(v=>[v[0],['Vrai','Faux'],v[1]?0:1,v[2]])),
+'Flashcards':(z,c)=>{const seen=new Set;c.fc.forEach((f,i)=>{const b=add(z,'button','fc',`<b>${f[0]}</b>`);let r=0;b.onclick=()=>{r=!r;b.innerHTML=r?f[1]:`<b>${f[0]}</b>`;seen.add(i);if(seen.size==c.fc.length)mark(c.id,'fc')}})}};
+function chapter(c){app.innerHTML='';add(app,'button','nav','← Accueil').onclick=home;add(app,'h2','',c.titre);const T=add(app,'div','tabs'),z=add(app,'div');
+Object.keys(VIEWS).forEach((n,i)=>{const b=add(T,'button','nav tab',n);b.onclick=()=>{T.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x==b));z.innerHTML='';VIEWS[n](z,c)};if(!i)b.click()})}
+home();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
